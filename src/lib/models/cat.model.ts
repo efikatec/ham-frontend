@@ -41,39 +41,39 @@ const _CatSetModeSchema = z.object({
   vfo: z.int32().positive(),
 });
 
-const CatSetModeSsb = _CatSetModeSchema.extend({
+const CatSetModeSsbSchema = _CatSetModeSchema.extend({
   mode: z.literal("SSB"),
   sideband: z.literal(["LSB", "USB"]),
 });
 
-const CatSetModeAm = _CatSetModeSchema.extend({
+const CatSetModeAmSchema = _CatSetModeSchema.extend({
   mode: z.literal("AM"),
   bandWidth: z.literal(["NARROW", "WIDE"]).or(z.int32().positive()),
 });
 
-const CatSetModeFm = _CatSetModeSchema.extend({
+const CatSetModeFmSchema = _CatSetModeSchema.extend({
   mode: z.literal("FM"),
   bandWidth: z.literal(["NARROW", "WIDE"]).or(z.int32().positive()),
 });
 
-export const GetSetMode = z.discriminatedUnion("mode", [
-  CatSetModeSsb,
-  CatSetModeAm,
-  CatSetModeFm,
+export const GetSetModeSchema = z.discriminatedUnion("mode", [
+  CatSetModeSsbSchema,
+  CatSetModeAmSchema,
+  CatSetModeFmSchema,
 ]);
 
-export const CatGetchema = z.discriminatedUnion("get", [
+export const CatGetSchema = z.discriminatedUnion("get", [
   CatGetTxSchema,
   CatGetFreqSchema,
   CatGetModeSchema,
 ]);
-export type ICatGet = z.input<typeof CatGetchema>;
+export type ICatGet = z.input<typeof CatGetSchema>;
 
 export const CatSetSchema = z.discriminatedUnion("set", [
   CatSetRigMsgSchema,
   CatSetMeterSchema,
   CatSetTxSchema,
   CatSetFreqSchema,
-  GetSetMode,
+  GetSetModeSchema,
 ]);
 export type ICatSet = z.input<typeof CatSetSchema>;

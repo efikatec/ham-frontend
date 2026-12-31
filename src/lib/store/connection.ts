@@ -19,15 +19,10 @@ export function getUrl(forWs: boolean) {
   return `${protocol}://${hostName}:${port}/api`;
 }
 
-export async function fetchRigList(): Promise<IRigDictionary> {
+export async function fetchRigList$(): Promise<IRigDictionary> {
   const url = `${getUrl(false)}/rigs`;
-  try {
-    const response = await axios.get(url);
-    const rc = RigDictionarySchema.parse(response.data);
 
-    return rc;
-  } catch (e) {
-    console.log(e);
-    throw e;
-  }
+  return axios
+    .get(url)
+    .then((response) => RigDictionarySchema.parse(response.data));
 }

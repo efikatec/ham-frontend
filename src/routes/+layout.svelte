@@ -1,11 +1,11 @@
 <script lang="ts">
   import favicon from "#lib/assets/favicon.svg";
   import type { LayoutProps } from "./$types";
-  import { fetchRigList } from "#lib/store/connection.ts";
+  import { fetchRigList$ } from "#lib/store/connection.ts";
   import { rigListStore } from "#lib/store/rigList.store.ts";
 
   let { children }: LayoutProps = $props();
-  const rigList$ = fetchRigList().then((rigs) => rigListStore.setRigs(rigs));
+  const rigList$ = fetchRigList$().then((rigs) => rigListStore.setRigs(rigs));
 </script>
 
 <svelte:head>
